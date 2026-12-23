@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Catálogo · Bach Musicale</title>
+  <meta name="description" content="Órgãos e pianos Harmonia na Bach Musicale, em Ribeirão Preto. Compare os modelos, monte seu pedido e finalize pelo WhatsApp.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="assets/img/bach/icone-bach.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body data-page="category">
+  <div data-header></div>
+
+  <main id="conteudo" class="container">
+    <nav class="breadcrumb" aria-label="Você está em">
+      <a href="index.html">Início</a><span data-icon="chev-right"></span><span aria-current="page" data-crumb>Catálogo</span>
+    </nav>
+
+    <header class="cat-hero">
+      <div>
+        <h1 data-cat-title>Catálogo completo</h1>
+        <p data-cat-desc>Todos os produtos da loja.</p>
+      </div>
+      <p class="cat-hero-count" data-cat-total></p>
+    </header>
+
+    <div class="subcats" role="group" aria-label="Subcategorias" data-subcats></div>
+
+    <div class="listing">
+      <div class="filters-wrap" data-filters-home>
+        <aside class="filters" data-filters aria-label="Filtros"></aside>
+      </div>
+
+      <section class="listing-main" aria-label="Produtos">
+        <div class="mobile-filter-bar">
+          <button class="btn btn--ghost" type="button" data-open-drawer="filter-drawer" aria-controls="filter-drawer" aria-expanded="false"><span data-icon="filter"></span>Filtrar <span data-filter-count></span></button>
+          <label class="sr-only" for="sort-m">Ordenar</label>
+          <select id="sort-m" data-sort></select>
+        </div>
+        <div class="toolbar">
+          <p class="toolbar-count" data-count aria-live="polite"></p>
+          <label class="sort">Ordenar por <select data-sort></select></label>
+        </div>
+        <div class="active-filters" data-active></div>
+        <div class="grid-products" data-grid></div>
+        <div class="help-box">
+          <span data-icon="whatsapp"></span>
+          <p><strong>Na dúvida entre dois modelos?</strong> Venha tocar na loja ou chame no WhatsApp. Também temos véus, pastinhas, hinários, instrumentos e acessórios que ainda não estão no site.</p>
+          <a class="btn btn--wa btn--sm" href="#" data-wa="Olá! Quero ajuda para escolher um órgão:">Pedir ajuda no WhatsApp</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div class="drawer drawer--right" id="filter-drawer" aria-hidden="true">
+    <div class="drawer-panel" role="dialog" aria-modal="true" aria-label="Filtros">
+      <div class="drawer-head"><h2>Filtrar</h2><button class="icon-btn" type="button" aria-label="Fechar filtros" data-close-drawer data-icon="x"></button></div>
+      <div class="drawer-body" data-filters-drawer></div>
+      <div class="drawer-foot">
+        <button class="btn btn--ghost" type="button" data-clear>Limpar</button>
+        <button class="btn btn--dark btn--block" type="button" data-close-drawer data-results-btn>Ver produtos</button>
+      </div>
+    </div>
+  </div>
+
+  <div data-footer></div>
+
+  <script src="assets/js/data.js" defer></script>
+  <script src="assets/js/config.js" defer></script>
+  <script src="assets/js/catalog.js" defer></script>
+  <script src="assets/js/category.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>

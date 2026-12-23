@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Produto · Bach Musicale</title>
+  <meta name="description" content="Veja fotos, preço e ficha técnica. Adicione ao carrinho e finalize seu pedido pelo WhatsApp da Bach Musicale.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="assets/img/bach/icone-bach.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body data-page="product">
+  <div data-header></div>
+
+  <main id="conteudo" class="container">
+    <nav class="breadcrumb" aria-label="Você está em" data-crumbs></nav>
+
+    <section class="pdp">
+      <div class="gallery">
+        <div class="gallery-main" data-gallery-main>
+          <img src="" alt="" width="800" height="800" data-main-img>
+          <span class="pcard-badges gallery-badges" data-badges></span>
+          <button class="pcard-fav" type="button" aria-pressed="false" aria-label="Favoritar produto" data-fav="" data-icon="heart"></button>
+          <span class="gallery-hint" data-icon="zoom">Passe o mouse para ampliar</span>
+        </div>
+      </div>
+
+      <div class="pdp-info">
+        <a class="pdp-brand" href="#" data-brand></a>
+        <h1 class="pdp-title" data-title></h1>
+        <div class="pdp-meta">
+          <span data-code></span>
+          <span class="verified" data-icon="check">Disponível na loja</span>
+        </div>
+
+        <div class="price-box">
+          <span class="price-list" data-list></span>
+          <div class="price-box-pix"><strong data-pix></strong><span class="pix-chip" data-icon="pix">no PIX</span></div>
+          <p class="price-box-card" data-card></p>
+        </div>
+
+        <ul class="specs-chips" aria-label="Principais características" data-specs></ul>
+
+        <div class="pdp-colors" data-colors></div>
+
+        <div class="buy-row">
+          <div class="qty">
+            <button type="button" aria-label="Diminuir quantidade" data-qty-minus data-icon="minus"></button>
+            <label class="sr-only" for="qty">Quantidade</label>
+            <input id="qty" type="number" min="1" max="99" value="1" data-qty>
+            <button type="button" aria-label="Aumentar quantidade" data-qty-plus data-icon="plus"></button>
+          </div>
+          <button class="btn btn--primary btn--lg" type="button" data-buy data-icon="bag">Adicionar ao carrinho</button>
+        </div>
+        <button class="btn btn--wa btn--lg btn--block pdp-wa" type="button" data-buy-now data-icon="whatsapp">Comprar agora pelo WhatsApp</button>
+        <div class="pdp-actions">
+          <button class="btn btn--ghost btn--sm" type="button" data-fav="" aria-pressed="false" data-icon="heart">Favoritar</button>
+          <a class="btn btn--ghost btn--sm" href="#" data-ask data-icon="support">Tirar dúvida</a>
+          <a class="btn btn--ghost btn--sm" href="#" data-visit data-icon="music">Tocar na loja</a>
+          <button class="btn btn--ghost btn--sm" type="button" data-share data-icon="share">Compartilhar</button>
+        </div>
+
+        <ul class="how-list">
+          <li data-icon="store"><span><strong>Venha tocar antes</strong> R. Onze de Agosto, 1367 · a 50 m da CCB Central</span></li>
+          <li data-icon="swap"><span><strong>Usado na troca</strong> a loja avalia o seu órgão e desconta do pedido</span></li>
+          <li data-icon="whatsapp"><span><strong>Finalize pelo WhatsApp</strong> o pedido chega pronto para a loja</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="tabs">
+      <div class="tab-list" role="tablist" aria-label="Detalhes do produto">
+        <button class="tab" id="tab-desc" role="tab" aria-selected="true" aria-controls="panel-desc" type="button">Descrição</button>
+        <button class="tab" id="tab-specs" role="tab" aria-selected="false" aria-controls="panel-specs" tabindex="-1" type="button">Ficha técnica</button>
+      </div>
+      <div class="tab-panel prose" id="panel-desc" role="tabpanel" aria-labelledby="tab-desc" data-desc></div>
+      <div class="tab-panel" id="panel-specs" role="tabpanel" aria-labelledby="tab-specs" hidden>
+        <table class="spec-table"><tbody data-spec-table></tbody></table>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div><span class="section-kicker" data-related-kicker>Da mesma categoria</span><h2 class="section-title">Você também pode gostar</h2></div>
+        <a class="link-more" href="categoria.html" data-related-link data-icon="arrow-right" data-icon-pos="end">Ver todos</a>
+      </div>
+      <div class="rail" data-rail="related"></div>
+    </section>
+  </main>
+
+  <div class="sticky-buy" aria-hidden="true">
+    <div><small data-sticky-name></small><strong data-sticky-price></strong> <small style="display:inline">no PIX<span data-sticky-color></span></small></div>
+    <button class="btn btn--primary" type="button" data-buy tabindex="-1">Adicionar</button>
+  </div>
+
+  <div data-footer></div>
+
+  <script src="assets/js/data.js" defer></script>
+  <script src="assets/js/config.js" defer></script>
+  <script src="assets/js/catalog.js" defer></script>
+  <script src="assets/js/product.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>

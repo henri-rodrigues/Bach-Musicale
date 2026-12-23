@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Área da loja · Bach Musicale</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="assets/img/bach/icone-bach.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body data-page="admin">
+  <div data-header></div>
+
+  <main id="conteudo" class="container admin">
+    <nav class="breadcrumb" aria-label="Você está em">
+      <a href="index.html">Início</a><span data-icon="chev-right"></span><span aria-current="page">Área da loja</span>
+    </nav>
+
+    <section class="admin-login" hidden data-admin-login>
+      <div class="admin-login-card">
+        <span class="section-kicker">Área da loja</span>
+        <h1>Entrar</h1>
+        <p>Acesso só para a equipe da loja.</p>
+        <form class="admin-login-form" novalidate data-login-form>
+          <label class="field-row"><span>E-mail</span><input name="email" type="email" autocomplete="username" required></label>
+          <label class="field-row"><span>Senha</span><input name="password" type="password" autocomplete="current-password" required></label>
+          <p class="form-error" hidden data-login-error></p>
+          <button class="btn btn--primary btn--lg" type="submit" data-login-submit>Entrar</button>
+          <button class="btn btn--ghost btn--sm" type="button" hidden data-login-out>Sair desta conta</button>
+        </form>
+      </div>
+    </section>
+
+    <div data-admin-app>
+    <p class="admin-note" data-admin-note><span data-icon="support"></span><span><strong>Demonstração:</strong> os produtos ficam salvos neste navegador. Na versão final, o painel tem senha e salva tudo online, para a loja cadastrar do celular ou do computador.</span></p>
+
+    <div class="admin-tabs" role="tablist" aria-label="Área da loja">
+      <button class="admin-tab" type="button" role="tab" id="tab-produtos" aria-controls="painel-produtos" aria-selected="true" data-admin-tab="produtos" data-icon="bag">Produtos</button>
+      <button class="admin-tab" type="button" role="tab" id="tab-categorias" aria-controls="painel-categorias" aria-selected="false" tabindex="-1" data-admin-tab="categorias" data-icon="grid">Categorias</button>
+    </div>
+
+    <section id="painel-produtos" role="tabpanel" aria-labelledby="tab-produtos" data-tab-panel="produtos">
+    <header class="admin-head">
+      <div>
+        <h1>Produtos</h1>
+        <p>Cadastre produtos com foto, preço e promoção. O que você salva aparece na hora no site.</p>
+      </div>
+      <button class="btn btn--primary btn--lg" type="button" data-admin-new data-icon="plus">Novo produto</button>
+    </header>
+
+    <section class="admin-stats" aria-label="Resumo" data-admin-stats></section>
+
+    <div class="admin-toolbar">
+      <label class="admin-search"><span class="sr-only">Buscar produto</span><span data-icon="search"></span><input type="search" placeholder="Buscar por nome, marca ou código" data-admin-q></label>
+      <label><span class="sr-only">Categoria</span><select data-admin-cat><option value="">Todas as categorias</option></select></label>
+      <label><span class="sr-only">Mostrar</span>
+        <select data-admin-show>
+          <option value="">Todos os produtos</option>
+          <option value="promo">Em promoção</option>
+          <option value="out">Esgotados</option>
+          <option value="mine">Cadastrados no painel</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="admin-list" data-admin-list aria-live="polite"></div>
+    </section>
+
+    <section id="painel-categorias" role="tabpanel" aria-labelledby="tab-categorias" data-tab-panel="categorias" hidden>
+      <header class="admin-head">
+        <div>
+          <h1>Categorias</h1>
+          <p>São os grupos do menu do site, como "Órgãos compactos" ou "Véus". Uma categoria aparece no site assim que tiver pelo menos um produto.</p>
+        </div>
+        <button class="btn btn--primary btn--lg" type="button" data-cat-new data-icon="plus">Nova categoria</button>
+      </header>
+      <p class="admin-hint admin-hint--block">Use as setas para mudar a ordem do menu.</p>
+      <div class="admin-list" data-cat-list aria-live="polite"></div>
+    </section>
+
+    <footer class="admin-foot">
+      <p>Cópia de segurança do catálogo</p>
+      <div>
+        <button class="btn btn--ghost btn--sm" type="button" data-admin-export>Exportar</button>
+        <label class="btn btn--ghost btn--sm">Importar<input type="file" accept="application/json,.json" hidden data-admin-import></label>
+        <button class="btn btn--ghost btn--sm" type="button" data-admin-reset>Restaurar catálogo original</button>
+      </div>
+    </footer>
+    </div>
+  </main>
+
+  <dialog class="modal admin-editor" id="admin-editor" aria-labelledby="admin-editor-title">
+    <form class="admin-form" method="dialog" novalidate data-admin-form>
+      <div class="admin-editor-head">
+        <h2 id="admin-editor-title" data-editor-title>Novo produto</h2>
+        <button class="icon-btn" type="button" aria-label="Fechar" data-editor-close data-icon="x"></button>
+      </div>
+
+      <div class="admin-editor-body">
+        <div class="admin-fields">
+          <fieldset class="admin-group">
+            <legend>Fotos</legend>
+            <div class="admin-photos" data-photos></div>
+            <p class="admin-hint">A primeira foto é a principal. Até 4 fotos; elas são reduzidas automaticamente.</p>
+            <div class="admin-url">
+              <input type="url" placeholder="ou cole o link de uma foto (https://...)" data-photo-url aria-label="Link de uma foto">
+              <button class="btn btn--ghost btn--sm" type="button" data-photo-url-add>Adicionar</button>
+            </div>
+          </fieldset>
+
+          <fieldset class="admin-group">
+            <legend>Produto</legend>
+            <label class="field-row"><span>Nome do produto *</span><input name="name" required maxlength="140" placeholder="Ex.: Órgão Harmonia HS 45 Lux"></label>
+            <div class="field-grid">
+              <label class="field-row"><span>Marca</span><input name="brand" list="admin-brands" maxlength="40" placeholder="Ex.: Harmonia"></label>
+              <label class="field-row"><span>Categoria *</span><select name="cat" required data-cat-select></select></label>
+            </div>
+            <div class="field-grid">
+              <label class="field-row"><span>Tipo</span><input name="type" list="admin-types" maxlength="40" placeholder="Ex.: 2 × 44 teclas"></label>
+              <label class="field-row"><span>Código</span><input name="id" readonly tabindex="-1" data-id-field></label>
+            </div>
+            <label class="field-row"><span>Cores disponíveis</span><input name="colors" maxlength="160" placeholder="Ex.: Marrom, Preto, Branco Laca (separe por vírgula)"></label>
+            <p class="admin-hint">Com mais de uma cor, o cliente escolhe a cor na página do produto e ela vai junto no pedido.</p>
+          </fieldset>
+
+          <fieldset class="admin-group">
+            <legend>Ficha técnica</legend>
+            <label class="field-row"><span class="sr-only">Ficha técnica</span><textarea name="specs" rows="5" maxlength="2000" placeholder="Um item por linha, no formato Nome: valor&#10;Teclados: 2 × 44 teclas&#10;Pedaleira: 13 notas&#10;Potência: 47 W"></textarea></label>
+          </fieldset>
+
+          <fieldset class="admin-group">
+            <legend>Preço</legend>
+            <div class="field-grid">
+              <label class="field-row"><span data-price-label>Preço (cartão) *</span><input name="price" required inputmode="decimal" placeholder="0,00" data-money></label>
+              <label class="field-row" data-promo-field><span>Preço promocional *</span><input name="promo" inputmode="decimal" placeholder="0,00" data-money></label>
+            </div>
+            <label class="field-row"><span>Preço no PIX <small>(opcional: em branco, calcula 10% de desconto)</small></span><input name="pix" inputmode="decimal" placeholder="0,00" data-money></label>
+            <label class="switch"><input type="checkbox" name="onSale" data-on-sale><span class="switch-ui"></span><span><strong>Em promoção</strong><small>Mostra o preço antigo riscado e a porcentagem de desconto</small></span></label>
+            <p class="admin-calc" data-calc></p>
+          </fieldset>
+
+          <fieldset class="admin-group">
+            <legend>Vitrine e estoque</legend>
+            <div class="admin-tags" role="radiogroup" aria-label="Etiqueta">
+              <label><input type="radio" name="tag" value="" checked><span>Sem etiqueta</span></label>
+              <label><input type="radio" name="tag" value="Novidade"><span>Novidade</span></label>
+              <label><input type="radio" name="tag" value="Pronta entrega"><span>Pronta entrega</span></label>
+            </div>
+            <label class="switch"><input type="checkbox" name="featured"><span class="switch-ui"></span><span><strong>Destacar na página inicial</strong><small>Aparece em "Pronta entrega na loja"</small></span></label>
+            <label class="switch"><input type="checkbox" name="inStock" checked><span class="switch-ui"></span><span><strong>Disponível em estoque</strong><small>Desligado, o produto aparece como esgotado e não entra no carrinho</small></span></label>
+          </fieldset>
+
+          <fieldset class="admin-group">
+            <legend>Descrição</legend>
+            <label class="field-row"><span class="sr-only">Descrição</span><textarea name="desc" rows="4" maxlength="1500" placeholder="Para quem é indicado, diferenciais, o que acompanha…"></textarea></label>
+          </fieldset>
+        </div>
+
+        <aside class="admin-preview" aria-label="Prévia">
+          <p class="admin-preview-title">Prévia no site</p>
+          <div class="admin-preview-card" data-preview></div>
+        </aside>
+      </div>
+
+      <p class="form-error" hidden data-editor-error></p>
+
+      <div class="admin-editor-foot">
+        <button class="btn btn--ghost admin-delete" type="button" data-editor-delete data-icon="trash">Excluir</button>
+        <span></span>
+        <button class="btn btn--ghost" type="button" data-editor-close>Cancelar</button>
+        <button class="btn btn--primary" type="submit" data-icon="check" data-editor-save>Salvar produto</button>
+      </div>
+    </form>
+    <datalist id="admin-brands"></datalist>
+    <datalist id="admin-types"></datalist>
+  </dialog>
+
+  <dialog class="modal admin-editor admin-editor--sm" id="cat-editor" aria-labelledby="cat-editor-title">
+    <form class="admin-form" method="dialog" novalidate data-cat-form>
+      <div class="admin-editor-head">
+        <h2 id="cat-editor-title" data-cat-title>Nova categoria</h2>
+        <button class="icon-btn" type="button" aria-label="Fechar" data-cat-close data-icon="x"></button>
+      </div>
+
+      <div class="admin-editor-body">
+        <div class="admin-fields">
+          <fieldset class="admin-group">
+            <legend>Categoria</legend>
+            <label class="field-row"><span>Nome *</span><input name="name" required maxlength="40" placeholder="Ex.: Véus, Pastinhas, Instrumentos"></label>
+            <label class="field-row"><span>Descrição <small>(opcional)</small></span><textarea name="desc" rows="3" maxlength="300" placeholder="Aparece no topo da página da categoria. Ex.: Véus para as irmãs, em vários modelos e tecidos."></textarea></label>
+          </fieldset>
+
+          <fieldset class="admin-group">
+            <legend>Foto</legend>
+            <div class="cat-photo" data-cat-photo></div>
+            <div class="cat-photo-actions">
+              <label class="btn btn--ghost btn--sm">Escolher foto<input type="file" accept="image/*" hidden data-cat-file></label>
+              <button class="btn btn--ghost btn--sm" type="button" data-cat-photo-clear>Usar a foto de um produto</button>
+            </div>
+            <p class="admin-hint">É a foto do quadro da categoria na página inicial. Sem foto escolhida, o site usa a do primeiro produto da categoria.</p>
+          </fieldset>
+
+          <fieldset class="admin-group admin-group--danger" hidden data-cat-move>
+            <legend>Excluir categoria</legend>
+            <p class="admin-hint" data-cat-move-text></p>
+            <label class="field-row"><span>Mover os produtos para</span><select name="moveTo" data-cat-move-select></select></label>
+            <div><button class="btn btn--ghost admin-delete" type="button" data-cat-move-confirm data-icon="trash">Mover os produtos e excluir</button></div>
+          </fieldset>
+        </div>
+      </div>
+
+      <p class="form-error" hidden data-cat-error></p>
+
+      <div class="admin-editor-foot">
+        <button class="btn btn--ghost admin-delete" type="button" data-cat-delete data-icon="trash">Excluir</button>
+        <span></span>
+        <button class="btn btn--ghost" type="button" data-cat-close>Cancelar</button>
+        <button class="btn btn--primary" type="submit" data-icon="check" data-cat-save>Salvar categoria</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div data-footer></div>
+
+  <script src="assets/js/data.js" defer></script>
+  <script src="assets/js/config.js" defer></script>
+  <script src="assets/js/catalog.js" defer></script>
+  <script src="assets/js/admin.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>

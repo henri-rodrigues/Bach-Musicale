@@ -1,0 +1,79 @@
+/* ==========================================================================
+   Bach Musicale — Design tokens
+   Base clara e neutra (branco, grafite) para a logo original da loja,
+   com o terracota da fachada como cor de ação. Verde fica reservado
+   para economia (PIX) e para o WhatsApp.
+   Os nomes das variáveis foram mantidos do site da Rassi (navy, blue,
+   sea, orange) para não precisar reescrever os componentes.
+   ========================================================================== */
+
+:root {
+  /* Grafite: superfícies escuras (hero, rodapé, barra de categorias) */
+  --navy-950: #161616;
+  --navy-900: #1d1d1d;
+  --navy-800: #2b2b2b;
+  --navy-700: #3f3f3f;
+
+  /* Terracota (fachada da loja): links e detalhes */
+  --blue-600: #9a4322;   /* escuro, legível sobre branco */
+  --blue-500: #b4532a;
+  --blue-50:  #fbf1ec;
+  --sea-400:  #e8a07c;   /* claro, usado sobre fundo escuro */
+
+  /* Neutros */
+  --sand-50:  #f7f6f4;
+  --sand-100: #efede9;
+  --sand-200: #e3e0db;
+
+  /* Texto e linhas */
+  --ink-900: #1a1a1a;
+  --ink-700: #404040;
+  --ink-500: #6b6b6b;
+  --ink-400: #8f8f8f;
+  --ink-300: #cfcfcf;
+  --line:    #e9e7e3;
+  --white:   #ffffff;
+
+  /* Ação */
+  --orange-500: #b4532a;
+  --orange-600: #96421f;
+  --orange-50:  #fbf1ec;
+
+  /* Economia e WhatsApp */
+  --green-700: #0b6e3b;
+  --green-600: #0f8a4a;
+  --green-50:  #e7f5ed;
+  --wa-500:    #1fa855;
+  --wa-600:    #178a45;
+
+  --star: #f5b301;
+  --danger: #d92d20;
+
+  /* Tipografia: uma família só, bem legível */
+  --font-display: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.8125rem;
+  --fs-base: 0.9375rem;
+  --fs-md: 1.0625rem;
+  --fs-lg: 1.25rem;
+  --fs-xl: clamp(1.4rem, 1.2rem + .8vw, 1.8rem);
+  --fs-2xl: clamp(1.55rem, 1.25rem + 1.1vw, 2.15rem);
+  --fs-3xl: clamp(2rem, 1.4rem + 2.2vw, 3.1rem);
+
+  /* Espaço e forma */
+  --container: 1280px;
+  --gutter: clamp(16px, 3vw, 32px);
+  --radius-sm: 6px;
+  --radius: 10px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+
+  --shadow-sm: 0 1px 2px rgb(20 20 20 / 0.05), 0 1px 3px rgb(20 20 20 / 0.05);
+  --shadow:    0 4px 14px rgb(20 20 20 / 0.07), 0 2px 4px rgb(20 20 20 / 0.03);
+  --shadow-lg: 0 18px 40px rgb(20 20 20 / 0.12), 0 6px 12px rgb(20 20 20 / 0.05);
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --header-h: 96px;
+}
