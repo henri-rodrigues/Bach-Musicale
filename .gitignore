@@ -1,3 +1,7 @@
+# Senhas e arquivos locais do Supabase CLI: nunca subir
+supabase/.segredos/
+supabase/.temp/
+
 # Configurações locais do Claude Code
 .claude/settings.local.json
 # Sistema
