@@ -13,6 +13,14 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .claude/serve.ps1
 
 Depois abra `http://127.0.0.1:5520/`. A configuração "bach" do `.claude/launch.json` faz o mesmo.
 
+## Onde está no ar
+
+- **Site:** https://henri-rodrigues.github.io/Bach-Musicale/ (GitHub Pages, publicado a cada push no `main`)
+- **Repositório:** https://github.com/henri-rodrigues/Bach-Musicale. O site antigo da Bach continua no histórico, na tag `site-antigo`.
+- **Banco:** projeto Supabase `bach-musicale-dev` (organização HR Automation, São Paulo), já ligado em `assets/js/config.js`. Já tem o `schema.sql` e o `seed.sql` aplicados.
+- **Login do painel:** crie o usuário em Authentication > Users > Add user, marcando "Auto Confirm User". Depois rode o `supabase/equipe.sql` com o e-mail dele.
+- Para gerar de novo os produtos iniciais a partir do `data.js`, rode `node .claude/build-seed.js`.
+
 - `index.html`: página inicial, na mesma ordem do site da Rassi
   - destaques
   - benefícios
